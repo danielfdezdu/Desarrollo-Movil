@@ -1,0 +1,61 @@
+
+A secuencia de chamadas para completar a actividades será:
+MyLearningApp() -> MyLearningScreen() |-> Resumo()
+                                      |-> InfoModulos() -> UnidadesItem()
+
+
+En Modulo.kt teredes o data class Modulo, que é a clase de datos que representa un módulo. Esta clase ten os seguintes atributos:
+    - id: Un identificador único para o módulo.
+    - titulo: O título do módulo.
+    - descripcion: A descrición do módulo.
+    - completado: Un booleano que indica se o módulo está completado ou non.
+    - expandido: Un booleano que indica se o módulo está expandido ou non.
+    - listaUnidades: Unha lista de unidades asociadas ao módulo, representadas pola clase de datos Unidade.
+    - Tamén teredes o resto de datos necesarios e a DEFINICIÓN DAS FUNCIÓNS para operar sobre a lista de módulos que se amosará na app.
+
+En MyLearningApp.kt teredes a función composable MyLearningApp, que é a función principal da aplicación.
+    Esta función establece a variable que representará o estado e chama á función MyLearningScreen, pasando a lista de módulos
+    e as funcións de devolución de chamada necesarias para cambiar o estado dos módulos, expandir ou contraer
+    os módulos e restablecer a lista de módulos ao seu estado inicial.
+
+En MyLearningScreen.kt teredes a función composable MyLearningScreen, que é a pantalla principal da aplicación.
+    Esta función recibe unha lista de módulos e varias funcións de devolución de chamada para operar sobre a lista de módulos
+    Tamén se encargará do esqueleto da UI e de chamar ás funcións composables Resumo e InfoModulos para amosar a información dos módulos.
+
+Resumo.kt teredes a función composable Resumo, que amosa un resumo da lista de módulos, indicando cantos módulos están completados e cantos están pendentes.
+    Nesta pantalla so teredes que completar a información a amosar sobre os número de módulos completados sobre os totais e a porcentaxe de módulos completados.
+
+InfoModulos.kt teredes a función composable InfoModulos, que amosa a información detallada dun módulo específico.
+    Esta función recibe un obxecto Modulo e varias funcións de devolución de chamada para cambiar o estado do módulo,
+    expandir ou contraer o módulo.
+    Tamén se encargará de amosar a lista de unidades didácticas asociadas ao módulo, chamando á función composable UnidadesItem para cada unidade,
+    sempre que o módulo se marque como expandido.
+
+UnidadesItem.kt teredes a función composable UnidadesItem, que amosa a información dunha unidade didáctica específica.
+    Esta función recibe un texto, que é o nome da Unidade Didáctica e amosarao xunto co icono asociado.
+    Esta función está completamente implementada, polo que non tedes que facer nada nela.
+
+
+
+Criterios de cualificación sobre 10,00 puntos:
+
+    Deseño da pantallas: 4 Puntos
+        -> Uso correcto dos elementos de Jetpack Compose para representar a información dos módulos e das unidades didácticas.
+        -> Organización e distribución correcta dos elementos na interface.
+        -> Visualización condicional das unidades didácticas segundo o estado de expansión do módulo.
+        -> Diferenciación visual dos módulos completados.
+
+
+    Elevación do estado: 4 Puntos
+        -> Centralización do estado da lista de módulos en MyLearningApp().
+        -> Comunicación do estado e das funcións lambda aos compoñentes fillos.
+        -> Actualización correcta do estado de completado e expansión dos módulos mediante lambdas.
+        -> Restablecemento da lista de módulos ao seu estado inicial.
+        -> Os compoñentes fillos non modifican directamente os datos, senón que solicitan os cambios mediante lambdas.
+
+
+    Programación funcional Kotlin: 2 Puntos
+        -> Uso correcto de lambdas e funcións de orde superior para operar sobre a lista de módulos.
+        -> Implementación correcta de funcións de extensión para cambiar o estado dos módulos, expandilos ou contraelos e restablecer a lista ao seu estado inicial.
+        -> Implementación correcta do total e do número de módulos completados
+        -> Implementación e uso de funcións de extensión para cambiar o estado dos módulos, expandilos ou contraelos e restablecer a lista ao seu estado inicial.
