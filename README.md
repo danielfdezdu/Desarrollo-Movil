@@ -14,7 +14,7 @@ Repositorio que recopila las prácticas, proyectos y ejercicios realizados en el
 ## 🛠️ Tecnologías y Herramientas
 
 * **Lenguajes:** Kotlin
-* **Frameworks & SDKs:** Android SDK / Jetpack Compose
+* **Frameworks & SDKs:** Android SDK, Jetpack Compose
 * **Entorno de Desarrollo (IDE):** Android Studio
 
 ## 👨‍💻 Autor
